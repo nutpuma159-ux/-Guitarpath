@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>GuitarPath — เรียนกีตาร์จากศูนย์</title>
+<style>
+:root{--bg:#f5f3ee;--panel:#fffefa;--panel2:#f0ede5;--text:#202b27;--muted:#69766f;--line:#e4e0d6;--accent:#176b52;--accent2:#e8a64b;--good:#27865d;--shadow:0 12px 34px rgba(35,48,40,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+button{font:inherit;cursor:pointer}.app{min-height:100vh}.top{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1160px)/2));position:sticky;top:0;background:#fffefaed;backdrop-filter:blur(14px);z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:21px;letter-spacing:-.5px}.logo{width:39px;height:39px;border-radius:13px;background:var(--accent);color:white;display:grid;place-items:center;font-size:23px;box-shadow:0 5px 14px #176b5230}
+.top small{color:var(--muted);font-weight:600}.layout{max-width:1160px;margin:auto;padding:30px 22px 76px;display:grid;grid-template-columns:225px 1fr;gap:30px}
+.side{position:sticky;top:102px;align-self:start;background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:19px;box-shadow:var(--shadow)}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:var(--muted);text-align:left;padding:12px 13px;border-radius:12px;font-weight:650;transition:.2s}.nav button.active,.nav button:hover{background:#e8f1ec;color:var(--accent)}.nav span{display:inline-block;width:28px;font-size:17px}
+main{min-width:0}.hero{min-height:350px;background:linear-gradient(90deg,rgba(13,37,29,.91) 0%,rgba(13,37,29,.73) 48%,rgba(13,37,29,.12) 100%),url('https://images.pexels.com/photos/31159686/pexels-photo-31159686.jpeg?auto=compress&cs=tinysrgb&w=1800') center 48%/cover;border:1px solid #315447;border-radius:25px;padding:42px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;box-shadow:var(--shadow)}
+.eyebrow{color:#f4c77f;font-size:11px;font-weight:850;letter-spacing:2px}.hero h1{font-size:clamp(32px,4.5vw,49px);line-height:1.14;margin:12px 0;color:white;letter-spacing:-1.2px}.hero p{color:#e2ece6;max-width:470px;margin:0 0 24px;font-size:15px}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;background:var(--accent);color:white;box-shadow:0 5px 14px #176b5226;transition:transform .18s,box-shadow .18s}.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px #176b5230}.hero .btn{background:#f3bd69;color:#2b2b20}.btn.secondary{background:#fffefa;color:var(--accent);border:1px solid #d7e4dc;box-shadow:none}.btn:disabled{opacity:.4;cursor:not-allowed}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:30px 0 15px;gap:12px}.section-head h2{font-size:21px;margin:0;letter-spacing:-.4px}.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:17px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 5px 18px rgba(35,48,40,.035)}.stat{display:flex;align-items:center;gap:12px}.stat:before{content:"✦";width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#e8f1ec;color:var(--accent);display:grid;place-items:center;font-size:19px}.stat b{display:block;font-size:23px;line-height:1.2;color:var(--accent)}.stat span{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{padding:0;overflow:hidden}.card h3{margin:13px 16px 4px;font-size:17px}.card p{margin:0 16px 14px;color:var(--muted);font-size:13px}.card .tag{margin:13px 16px 0}.card .btn{margin:0 16px 16px;width:calc(100% - 32px)}.lesson-photo{height:138px;background-size:cover;background-position:center}.tag{display:inline-block;color:var(--accent);background:#e8f1ec;padding:4px 10px;border-radius:30px;font-size:11px;font-weight:800}
+.page{display:none}.page.active{display:block}.lesson-list{display:grid;gap:10px}.lesson-row{display:flex;align-items:center;gap:13px;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:0 4px 14px rgba(35,48,40,.035)}.lesson-num{width:40px;height:40px;border-radius:13px;background:#e8f1ec;display:grid;place-items:center;color:var(--accent);font-weight:850}.lesson-row .grow{flex:1}.lesson-row h3{margin:0;font-size:15px}.lesson-row p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.back{background:none;border:0;color:var(--accent);padding:0;margin-bottom:14px;font-weight:750}.lesson-body{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}.lesson-body h2{margin:5px 0 10px}.lesson-body p,.lesson-body li{color:#4e5c55}.callout{padding:14px 16px;border-radius:12px;background:#edf4ef;border-left:3px solid var(--accent);margin:16px 0;color:#345347}
+.chord-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.chord-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;box-shadow:0 5px 18px rgba(35,48,40,.035)}.chord-card h3{margin:0;color:var(--accent);font-size:22px}.chord-card p{margin:2px 0;color:var(--muted);font-size:12px}.fret{width:160px;max-width:100%;height:150px;margin:12px auto 4px;position:relative}.fret svg{width:100%;height:100%}.practice{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.check{display:flex;gap:10px;align-items:center;padding:12px;background:#f5f6f1;border:1px solid var(--line);border-radius:12px;margin:8px 0}.check input{width:18px;height:18px;accent-color:#176b52}
+.empty{padding:25px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:16px}.progress{height:9px;background:#e5e8e1;border-radius:20px;overflow:hidden;margin:10px 0}.progress div{height:100%;background:var(--good);width:0;transition:width .25s}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:35px}
+
+.storage-notice{margin:10px auto;padding:10px 14px;max-width:1200px;background:#fff0d8;border:1px solid #e8c78c;border-radius:10px;color:#674a1d;font-size:13px}.trainer-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin:20px 0}
+.trainer-chord{background:#edf4ef;border:1px solid #d8e7dc;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:17px;gap:2px}
+.trainer-chord strong{font-size:35px;line-height:1.25;color:var(--accent)}
+.trainer-chord span{font-size:20px;color:#c18b43}
+.trainer-chord small,.trainer-stats small{font-size:12px;color:var(--muted)}
+.trainer-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.trainer-stats div{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:center}
+.trainer-stats b{font-size:38px;line-height:1.3;color:var(--accent);font-variant-numeric:tabular-nums}
+.trainer-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:13px 0}
+.trainer-controls label{font-weight:700;font-size:13px}
+.trainer-controls select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:white;color:var(--text)}
+#trainerTap{flex:1;min-width:190px}
+.trainer-history{margin-top:15px}
+
+.tuner-strings{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0}
+.tuner-string{border:1px solid var(--line);background:var(--panel2);border-radius:13px;padding:12px 4px;color:var(--text);cursor:pointer;display:flex;flex-direction:column;gap:3px;align-items:center}
+.tuner-string b{font-size:20px}.tuner-string span{font-size:12px;color:var(--muted)}
+.tuner-string.active{background:#e5f0e9;border:2px solid var(--accent);padding:11px 3px;color:var(--accent)}
+.tuner-panel{display:grid;grid-template-columns:.8fr 1.5fr;gap:18px;background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0}
+.tuner-readout{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.tuner-readout small{font-size:12px;color:var(--muted)}.tuner-readout strong{font-size:58px;line-height:1.2;color:var(--accent)}.tuner-readout span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tuner-meter{display:flex;flex-direction:column;justify-content:center;gap:9px}
+.tuner-meter-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.tuner-track{height:14px;background:linear-gradient(90deg,#d7a05b 0%,#e7d5a5 35%,#54a77b 50%,#e7d5a5 65%,#d7a05b 100%);border-radius:20px;position:relative}
+.tuner-center{position:absolute;left:50%;top:-5px;height:24px;width:2px;background:#244d3d}
+#tunerNeedle{position:absolute;left:50%;top:-7px;width:4px;height:28px;background:#18251f;border-radius:4px;transform:translateX(-50%);transition:left .12s}
+#tunerStatus{font-size:14px;text-align:center;min-height:22px;margin:4px 0}
+.tuner-controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+@media(max-width:760px){.tuner-strings{gap:5px}.tuner-string{padding:10px 2px}.tuner-panel{grid-template-columns:1fr}.tuner-readout strong{font-size:48px}}
+
+@media(max-width:760px){.trainer-grid{grid-template-columns:1fr}.trainer-stats b{font-size:32px}.trainer-controls .btn{flex:1}}
+
+@media(max-width:760px){.layout{display:block;padding:18px 14px 55px}.side{position:static;margin-bottom:16px;padding:7px}.nav{display:flex;overflow:auto;padding-bottom:2px}.nav button{white-space:nowrap;padding:9px 11px;font-size:13px}.top{padding:0 15px}.top small{display:none}.hero{min-height:330px;padding:25px;background-position:58% center}.hero h1{font-size:35px}.hero p{font-size:14px;max-width:330px}.stats{gap:8px}.stat{padding:10px;display:block}.stat:before{display:none}.stat b{font-size:20px}.grid{grid-template-columns:1fr}.lesson-photo{height:165px}.chord-grid{grid-template-columns:1fr 1fr}.chord-card{padding:10px}.fret{height:125px}.lesson-body{padding:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">♪</div>GuitarPath</div><small>เส้นทางเริ่มต้นสู่การเล่นกีตาร์</small></header>
+<div id="storageNotice" class="storage-notice" hidden>เบราว์เซอร์นี้ไม่อนุญาตให้บันทึกความก้าวหน้า ข้อมูลอาจหายเมื่อปิดหน้านี้</div>
+<div class="layout">
+<aside class="side"><nav class="nav" aria-label="เมนูหลัก">
+<button class="active" data-page="home"><span>⌂</span>หน้าหลัก</button>
+<button data-page="lessons"><span>▤</span>บทเรียน</button>
+<button data-page="chords"><span>♫</span>คลังคอร์ด</button>
+<button data-page="practice"><span>✓</span>ฝึกซ้อม</button>
+<button data-page="chordTrainer"><span>⏱</span>ฝึกเปลี่ยนคอร์ด</button>
+<button data-page="tuner"><span>♩</span>ตั้งสายกีตาร์</button>
+<button data-page="progress"><span>◷</span>ความก้าวหน้า</button>
+</nav></aside>
+<main>
+<section id="home" class="page active">
+<div class="hero"><div class="eyebrow">YOUR FIRST GUITAR JOURNEY</div><h1>เริ่มเล่นกีตาร์<br>ได้ตั้งแต่วันนี้</h1><p>ไม่เคยจับกีตาร์มาก่อนก็เริ่มได้ เรียนรู้ทีละขั้น ฝึกตามจังหวะของตัวเอง และค่อย ๆ เล่นเพลงแรกให้สำเร็จ</p><button class="btn" onclick="openLesson(0)">เริ่มบทเรียนแรก →</button></div>
+<div class="stats">
+<div class="stat"><b id="statDone">0/6</b><span>บทเรียนที่เรียนจบ</span></div>
+<div class="stat"><b id="statPractice">0</b><span>แบบฝึกที่ทำสำเร็จ</span></div>
+<div class="stat"><b id="statDays">0</b><span>วันที่ฝึกซ้อม</span></div>
+</div>
+<div class="section-head"><div><h2>เส้นทางการเรียน</h2><div class="muted">หลักสูตรกีตาร์โปร่งสำหรับมือใหม่</div></div><button class="btn secondary" onclick="showPage('lessons')">ดูทั้งหมด</button></div>
+<div id="homeLessons" class="grid"></div>
+</section>
+<section id="lessons" class="page"><div class="section-head"><div><h2>บทเรียนทั้งหมด</h2><div class="muted">เรียนตามลำดับจากพื้นฐานสู่การเล่นเพลง</div></div></div><div id="lessonList" class="lesson-list"></div></section>
+<section id="lessonDetail" class="page"><button class="back" onclick="showPage('lessons')">← กลับไปบทเรียน</button><div id="lessonContent"></div></section>
+<section id="chords" class="page"><div class="section-head"><div><h2>คลังคอร์ดพื้นฐาน</h2><div class="muted">แผนภาพตัวอย่างสำหรับฝึกวางนิ้ว</div></div></div><div class="callout">วิธีอ่าน: เส้นแนวตั้งแทนสายกีตาร์ เส้นแนวนอนแทนเฟรต จุดวงกลมแสดงตำแหน่งนิ้วกด</div><div id="chordGrid" class="chord-grid"></div></section>
+<section id="practice" class="page"><div class="section-head"><div><h2>พื้นที่ฝึกซ้อม</h2><div class="muted">ทำเครื่องหมายเมื่อทำแบบฝึกสำเร็จ</div></div></div><div class="lesson-body"><h3>แบบฝึกประจำวัน</h3><p>เริ่มช้า ๆ เน้นเสียงชัดและความผ่อนคลาย ไม่ต้องรีบเล่นเร็ว</p><div id="practiceTasks"></div><div class="practice"><button class="btn" onclick="savePractice()">บันทึกการฝึกวันนี้</button><span id="practiceMsg" class="muted"></span></div></div></section>
+
+<section id="chordTrainer" class="page">
+<div class="section-head"><div><h2>ฝึกเปลี่ยนคอร์ด</h2><div class="muted">ฝึก Em ↔ Am พร้อมจับเวลาและนับจำนวนครั้ง</div></div></div>
+<div class="lesson-body">
+  <span class="tag">CHORD CHANGE CHALLENGE</span>
+  <h2>เปลี่ยนคอร์ดให้คล่องทีละนิด</h2>
+  <p>เริ่มจากจับคอร์ด Em และ Am ให้เสียงชัดก่อน แล้วค่อยเพิ่มความเร็ว เป้าหมายไม่ใช่การแข่งกับใคร แต่คือการพัฒนาจากสถิติของตัวเอง</p>
+  <div class="callout"><b>วิธีฝึก</b><br>เริ่มจับเวลา → สลับคอร์ดทุกครั้งที่เปลี่ยนสำเร็จ → กดปุ่มนับหนึ่งครั้งต่อการเปลี่ยนคอร์ดหนึ่งครั้ง → ดูผลเมื่อหมดเวลา</div>
+  <div class="trainer-controls">
+    <label for="trainerPair">คู่คอร์ดที่ต้องการฝึก</label>
+    <select id="trainerPair">
+      <option value="Em-Am">Em ↔ Am</option>
+      <option value="C-G">C ↔ G</option>
+      <option value="Am-C">Am ↔ C</option>
+    </select>
+  </div>
+  <div class="trainer-grid">
+    <div class="trainer-chord"><small>สลับคอร์ดไปมา</small><strong id="trainerChordA">Em</strong><span>↕</span><strong id="trainerChordB">Am</strong><small>คู่ฝึกที่เลือก</small></div>
+    <div class="trainer-stats"><div><small>เวลาที่เหลือ</small><b id="trainerTime">30</b><small>วินาที</small></div><div><small>เปลี่ยนคอร์ดสำเร็จ</small><b id="trainerCount">0</b><small>ครั้ง</small></div></div>
+  </div>
+  <div class="trainer-controls">
+    <label for="trainerDuration">ระยะเวลาฝึก</label>
+    <select id="trainerDuration"><option value="30">30 วินาที</option><option value="60">1 นาที</option><option value="120">2 นาที</option></select>
+  </div>
+  <div class="trainer-controls">
+    <button class="btn" id="trainerStart" onclick="startTrainer()">เริ่มจับเวลา</button>
+    <button class="btn secondary" id="trainerTap" onclick="countChange()" disabled>เปลี่ยนคอร์ดได้แล้ว +1</button>
+    <button class="btn secondary" id="trainerReset" onclick="resetTrainer()">เริ่มใหม่</button>
+  </div>
+  <div id="trainerMessage" class="callout" aria-live="polite">พร้อมแล้วหรือยัง? ตั้งเวลาแล้วกดเริ่มได้เลย</div>
+  <p class="muted">เคล็ดลับ: ถ้ายังมีเสียงบอดหรือเสียงสั่น ให้หยุดจัดนิ้วใหม่ก่อนนับ ไม่ต้องรีบกดปุ่ม</p>
+</div>
+<div class="lesson-body trainer-history">
+  <h3>สถิติการฝึกครั้งนี้</h3>
+  <p id="trainerResult" class="muted">ยังไม่มีผลการฝึกในรอบนี้</p>
+  <p id="trainerBest" class="muted">สถิติสูงสุดของคู่นี้: 0 ครั้ง</p>
+  <p class="muted">หมายเหตุ: รุ่นทดลองนี้นับจากการกดปุ่มด้วยตนเอง ยังไม่ได้ตรวจจับเสียงกีตาร์อัตโนมัติ</p>
+</div>
+</section>
+
+
+<section id="tuner" class="page">
+<div class="section-head"><div><h2>เครื่องตั้งสายกีตาร์</h2><div class="muted">ใช้ไมโครโฟนตรวจเสียงกีตาร์โปร่งของคุณ</div></div></div>
+<div class="lesson-body">
+  <span class="tag">GUITARPATH TUNER</span>
+  <h2>ตั้งสายให้ตรง ก่อนเริ่มเล่น</h2>
+  <p>เลือกสายที่ต้องการตั้ง แล้วดีดสายเปล่าเพียงสายเดียว ระบบจะฟังเสียงและบอกว่าควรปรับให้สูงขึ้นหรือต่ำลง</p>
+  <div class="callout"><b>เสียงมาตรฐาน (สาย 6 → สาย 1)</b><br>E2 · A2 · D3 · G3 · B3 · E4</div>
+  <div class="tuner-strings" role="group" aria-label="เลือกสายกีตาร์">
+    <button class="tuner-string active" data-string="0"><b>6</b><span>E2</span></button>
+    <button class="tuner-string" data-string="1"><b>5</b><span>A2</span></button>
+    <button class="tuner-string" data-string="2"><b>4</b><span>D3</span></button>
+    <button class="tuner-string" data-string="3"><b>3</b><span>G3</span></button>
+    <button class="tuner-string" data-string="4"><b>2</b><span>B3</span></button>
+    <button class="tuner-string" data-string="5"><b>1</b><span>E4</span></button>
+  </div>
+  <div class="tuner-panel">
+    <div class="tuner-readout"><small>เสียงที่ไมโครโฟนตรวจพบ</small><strong id="tunerNote">—</strong><span id="tunerFrequency">ยังไม่ได้เริ่มฟัง</span></div>
+    <div class="tuner-meter"><div class="tuner-meter-labels"><span>ต่ำไป</span><span>ตรงเสียง</span><span>สูงไป</span></div><div class="tuner-track"><div class="tuner-center"></div><div id="tunerNeedle"></div></div><p id="tunerStatus" aria-live="polite">กด “เริ่มใช้ไมโครโฟน” เพื่อเริ่มตั้งสาย</p></div>
+  </div>
+  <div class="tuner-controls">
+    <button class="btn" id="tunerStart" onclick="startTuner()">เริ่มใช้ไมโครโฟน</button>
+    <button class="btn secondary" id="tunerStop" onclick="stopTuner()" disabled>หยุด</button>
+  </div>
+  <p class="muted">เคล็ดลับ: อยู่ในที่เงียบ วางไมโครโฟนใกล้กีตาร์พอประมาณ และดีดทีละสาย ปล่อยให้เสียงกังวานก่อนดีดซ้ำ</p>
+  <div class="callout"><b>ข้อควรรู้</b><br>เบราว์เซอร์ต้องอนุญาตให้ใช้ไมโครโฟน และโดยทั่วไปต้องเปิดเว็บผ่าน HTTPS หรือ localhost ฟีเจอร์นี้ประมวลผลเสียงบนอุปกรณ์ ไม่ได้ส่งเสียงไปยังเซิร์ฟเวอร์</div>
+</div>
+</section>
+
+<section id="progress" class="page"><div class="section-head"><div><h2>ความก้าวหน้าของคุณ</h2><div class="muted">ข้อมูลบันทึกไว้ในอุปกรณ์เครื่องนี้</div></div></div><div class="lesson-body"><h3>ความคืบหน้าหลักสูตร</h3><div class="progress"><div id="progressBar"></div></div><p id="progressText" class="muted">เริ่มเรียนบทแรกเพื่อบันทึกความก้าวหน้า</p><h3>บทเรียนที่สำเร็จ</h3><div id="completedList" class="lesson-list"></div><p class="muted">หมายเหตุ: หากล้างข้อมูลเว็บไซต์หรือเปลี่ยนอุปกรณ์ ประวัติในรุ่นทดลองนี้อาจไม่ถูกซิงก์ข้ามเครื่อง</p></div></section>
+<footer>GuitarPath V2.2 Prototype · สร้างเพื่อทดลองประสบการณ์เรียนกีตาร์สำหรับมือใหม่</footer>
+</main></div></div>
+<script>
+const lessons=[
+{title:"รู้จักกีตาร์โปร่ง",time:"5 นาที",desc:"ทำความรู้จักส่วนประกอบและวิธีถือกีตาร์",body:"กีตาร์โปร่งสร้างเสียงจากการสั่นของสาย แล้วส่งเสียงผ่านตัวกีตาร์",steps:["หัวกีตาร์: จุดติดตั้งลูกบิดสำหรับตั้งสาย","คอและเฟรต: บริเวณที่มือซ้ายใช้กดสาย","ลำตัวและช่องเสียง: ช่วยขยายเสียงของสาย","สะพายหรือวางกีตาร์ให้มั่นคง ไหล่ผ่อนคลาย"],task:"ลองชี้ส่วนประกอบหลักทั้ง 4 ส่วนบนกีตาร์ของคุณ"},
+{title:"รู้จักสายกีตาร์ทั้ง 6",time:"7 นาที",desc:"จำชื่อสายจากสายที่หนาที่สุดไปบางที่สุด",body:"กีตาร์มาตรฐานมี 6 สาย เมื่อตั้งสายมาตรฐานจะเรียงจากสาย 6 ไปสาย 1 เป็น E A D G B E",steps:["สาย 6 = E (เสียงต่ำสุด / สายหนาสุด)","สาย 5 = A","สาย 4 = D","สาย 3 = G","สาย 2 = B","สาย 1 = E (เสียงสูงสุด / สายบางสุด)"],task:"พูดชื่อสายจาก 6 ไป 1 และจาก 1 ไป 6"},
+{title:"ตั้งสายกีตาร์",time:"8 นาที",desc:"เรียนรู้เสียงมาตรฐานและการใช้แอปตั้งสาย",body:"ก่อนฝึกทุกครั้งควรตรวจสอบว่าสายอยู่ในระดับเสียงมาตรฐาน E–A–D–G–B–E ใช้เครื่องตั้งสายแบบคลิปหรือแอป tuner ได้",steps:["เปิดเครื่องตั้งสายและเลือกโหมด Guitar","ดีดสายทีละเส้นโดยไม่กดเฟรต","หมุนลูกบิดทีละน้อยตามค่าที่เครื่องแสดง","หยุดเมื่อได้โน้ตตรงและสัญญาณอยู่กึ่งกลาง"],task:"ทดลองตรวจสอบสายทั้ง 6 เส้นด้วยเครื่องตั้งสาย"},
+{title:"ท่าจับกีตาร์และการวางมือ",time:"7 นาที",desc:"จัดท่านั่งให้สบายและลดการเกร็ง",body:"นั่งหลังตรงแบบผ่อนคลาย วางส่วนโค้งของลำตัวกีตาร์บนต้นขา ให้คอกีตาร์เอียงขึ้นเล็กน้อย",steps:["วางเท้าทั้งสองข้างให้มั่นคง","โอบลำตัวกีตาร์โดยไม่บีบแน่น","มือซ้ายโค้งนิ้วและใช้นิ้วกดใกล้หลังเฟรต","มือขวาผ่อนคลายบริเวณช่องเสียง"],task:"นั่งจับกีตาร์ในท่าที่สบายต่อเนื่อง 1 นาที"},
+{title:"คอร์ดแรกของคุณ: Em",time:"10 นาที",desc:"ฝึกจับคอร์ด E minor และดีดให้เสียงชัด",body:"คอร์ด Em เป็นคอร์ดเริ่มต้นที่ใช้นิ้วเพียง 2 นิ้ว เหมาะสำหรับฝึกการกดสายและดีดสายครบทุกเส้น",steps:["นิ้วชี้กดสาย 5 เฟรต 2","นิ้วกลางกดสาย 4 เฟรต 2","กดด้วยปลายนิ้วและให้นิ้วโค้ง","ดีดสายทั้ง 6 เส้นทีละสายเพื่อตรวจเสียง"],task:"จับคอร์ด Em แล้วดีดทีละสายให้เสียงชัด"},
+{title:"เปลี่ยนคอร์ดและตีจังหวะ",time:"12 นาที",desc:"เริ่มเปลี่ยน Em ไป Am ด้วยจังหวะช้า ๆ",body:"การเปลี่ยนคอร์ดต้องอาศัยความจำของกล้ามเนื้อ ฝึกช้าและสม่ำเสมอจะช่วยให้มือคุ้นเคย",steps:["ทบทวนตำแหน่ง Em และ Am จากคลังคอร์ด","จับ Em ค้างไว้ 4 จังหวะ","เปลี่ยนเป็น Am อย่างช้า ๆ แล้วค้าง 4 จังหวะ","ลองตีลง 4 ครั้งต่อหนึ่งห้องเพลง"],task:"สลับ Em และ Am อย่างช้า ๆ จำนวน 5 รอบ"}
+];
+let storageAvailable=true;
+const defaultState={done:[],practice:0,days:[],checks:[],bestTrainer:{}};
+let state={...defaultState};
+try{
+ const saved=localStorage.getItem("gpState");
+ if(saved){const parsed=JSON.parse(saved);state={...defaultState,...parsed,bestTrainer:parsed.bestTrainer||{}};}
+}catch(err){
+ storageAvailable=false;
+ document.getElementById("storageNotice").hidden=false;
+}
+function persist(){
+ try{localStorage.setItem("gpState",JSON.stringify(state));storageAvailable=true;}
+ catch(err){storageAvailable=false;document.getElementById("storageNotice").hidden=false;}
+ renderStats();
+}
+
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="progress")renderProgress();if(id==="practice")renderPractice();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+const lessonPhotos=[
+"https://images.pexels.com/photos/31159686/pexels-photo-31159686.jpeg?auto=compress&cs=tinysrgb&w=900",
+"https://images.pexels.com/photos/8419951/pexels-photo-8419951.jpeg?auto=compress&cs=tinysrgb&w=900",
+"https://images.pexels.com/photos/10354612/pexels-photo-10354612.jpeg?auto=compress&cs=tinysrgb&w=900",
+"https://images.pexels.com/photos/9717785/pexels-photo-9717785.jpeg?auto=compress&cs=tinysrgb&w=900",
+"https://images.pexels.com/photos/8160404/pexels-photo-8160404.jpeg?auto=compress&cs=tinysrgb&w=900",
+"https://images.pexels.com/photos/10315095/pexels-photo-10315095.jpeg?auto=compress&cs=tinysrgb&w=900"];
+function lessonCard(l,i){return `<div class="card"><div class="lesson-photo" style="background-image:url('${lessonPhotos[i]}')"></div><span class="tag">บทที่ ${i+1} · ${l.time}</span><h3>${l.title}</h3><p>${l.desc}</p><button class="btn secondary" onclick="openLesson(${i})">${state.done.includes(i)?"ทบทวนบทเรียน":"เริ่มเรียน"} →</button></div>`}
+function renderLessons(){document.getElementById("homeLessons").innerHTML=lessons.slice(0,2).map(lessonCard).join("");document.getElementById("lessonList").innerHTML=lessons.map((l,i)=>`<div class="lesson-row"><div class="lesson-num">${state.done.includes(i)?"✓":String(i+1).padStart(2,"0")}</div><div class="grow"><h3>${l.title}</h3><p>${l.desc} · ${l.time}</p></div><button class="btn secondary" onclick="openLesson(${i})">เปิด</button></div>`).join("")}
+function openLesson(i){let l=lessons[i];document.getElementById("lessonContent").innerHTML=`<div class="lesson-body"><span class="tag">บทที่ ${i+1} · ${l.time}</span><h2>${l.title}</h2><p>${l.desc}</p><div class="callout">${l.body}</div><h3>สิ่งที่ต้องเรียนรู้</h3><ol>${l.steps.map(s=>`<li>${s}</li>`).join("")}</ol><div class="callout"><b>ลองทำด้วยตัวเอง</b><br>${l.task}</div><div class="practice"><button class="btn" onclick="completeLesson(${i})">${state.done.includes(i)?"เรียนบทนี้แล้ว ✓":"ทำเครื่องหมายว่าเรียนจบ"}</button><button class="btn secondary" onclick="showPage('lessons')">กลับไปบทเรียน</button></div></div>`;showPage("lessonDetail")}
+function completeLesson(i){if(!state.done.includes(i))state.done.push(i);persist();renderLessons();openLesson(i)}
+function renderStats(){document.getElementById("statDone").textContent=state.done.length+"/"+lessons.length;document.getElementById("statPractice").textContent=state.practice;document.getElementById("statDays").textContent=state.days.length}
+const chordData=[
+{name:"Em",desc:"E minor · สองนิ้ว",dots:[[5,2,2],[4,2,3]],open:[6,3,2,1],muted:[]},
+{name:"Am",desc:"A minor · สามนิ้ว",dots:[[2,1,1],[4,2,2],[3,2,3]],open:[5,1],muted:[6]},
+{name:"C",desc:"C major · สามนิ้ว",dots:[[2,1,1],[4,2,2],[5,3,3]],open:[3,1],muted:[6]},
+{name:"G",desc:"G major · สามนิ้ว",dots:[[5,2,1],[6,3,2],[1,3,3]],open:[4,3,2],muted:[]}
+];
+function chordSVG(c){let x=[22,49,76,103,130,157],y=[22,53,84,115,146];let s='<svg viewBox="0 0 180 165" role="img" aria-label="แผนภาพคอร์ด '+c.name+'">';for(let i=0;i<6;i++)s+=`<line x1="${x[i]}" y1="20" x2="${x[i]}" y2="146" stroke="#82958b" stroke-width="${i===0?3:1.5}"/>`;for(let j=0;j<5;j++)s+=`<line x1="22" y1="${y[j]}" x2="157" y2="${y[j]}" stroke="#82958b" stroke-width="${j===0?4:1.5}"/>`;for(let n=1;n<=6;n++){let label=c.muted.includes(n)?"×":c.open.includes(n)?"○":"";if(label)s+=`<text x="${x[6-n]}" y="13" text-anchor="middle" fill="#263b32" font-size="14" font-weight="700">${label}</text>`}for(let [str,fr,finger] of c.dots)s+=`<circle cx="${x[6-str]}" cy="${y[fr-1]+15}" r="9" fill="#176b52"/><text x="${x[6-str]}" y="${y[fr-1]+19}" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">${finger}</text>`;return s+"</svg>"}
+document.getElementById("chordGrid").innerHTML=chordData.map(c=>`<div class="chord-card"><h3>${c.name}</h3><p>${c.desc}</p><div class="fret">${chordSVG(c)}</div><p>สาย 6 → สาย 1</p></div>`).join("");
+const tasks=["ตรวจท่าจับกีตาร์ให้สบาย","ทบทวนชื่อสายทั้ง 6 สาย","ฝึกจับ Em และดีดทีละสาย","พักมือและผ่อนคลายข้อมือ"];
+function renderPractice(){document.getElementById("practiceTasks").innerHTML=tasks.map((t,i)=>`<label class="check"><input type="checkbox" ${state.checks.includes(i)?"checked":""} onchange="toggleCheck(${i},this.checked)"><span>${t}</span></label>`).join("")}
+function toggleCheck(i,on){if(on&&!state.checks.includes(i))state.checks.push(i);if(!on)state.checks=state.checks.filter(x=>x!==i);persist()}
+function savePractice(){if(state.checks.length===0){document.getElementById("practiceMsg").textContent="เลือกแบบฝึกที่ทำสำเร็จก่อนนะ";return}let now=new Date();let today=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");if(!state.days.includes(today))state.days.push(today);state.practice+=state.checks.length;state.checks=[];persist();renderPractice();document.getElementById("practiceMsg").textContent="บันทึกการฝึกแล้ว เยี่ยมมาก!"}
+function renderProgress(){let pct=Math.round(state.done.length/lessons.length*100);document.getElementById("progressBar").style.width=pct+"%";document.getElementById("progressText").textContent=`เรียนจบแล้ว ${state.done.length} จาก ${lessons.length} บท (${pct}%)`;document.getElementById("completedList").innerHTML=state.done.length?state.done.sort((a,b)=>a-b).map(i=>`<div class="lesson-row"><div class="lesson-num">✓</div><div class="grow"><h3>${lessons[i].title}</h3><p>เรียนจบแล้ว</p></div></div>`).join(""):'<div class="empty">ยังไม่มีบทเรียนที่เรียนจบ เริ่มจากบทแรกได้เลย</div>'}
+
+let trainerInterval=null, trainerRemaining=30, trainerCount=0, trainerRunning=false, trainerDirection=0;
+function selectedTrainerPair(){return document.getElementById("trainerPair").value.split("-")}
+function trainerPairKey(){return document.getElementById("trainerPair").value}
+function updateTrainerDisplay(){
+ document.getElementById("trainerTime").textContent=trainerRemaining;
+ document.getElementById("trainerCount").textContent=trainerCount;
+ const pair=selectedTrainerPair();
+ document.getElementById("trainerChordA").textContent=trainerDirection===0?pair[0]:pair[1];
+ document.getElementById("trainerChordB").textContent=trainerDirection===0?pair[1]:pair[0];
+ const best=(state.bestTrainer||{})[trainerPairKey()]||0;
+ document.getElementById("trainerBest").textContent=`สถิติสูงสุดของคู่นี้: ${best} ครั้ง`;
+}
+function updateTrainerPair(){
+ const pair=selectedTrainerPair();
+ trainerDirection=0;
+ document.getElementById("trainerMessage").textContent=`ฝึกสลับ ${pair[0]} ↔ ${pair[1]} เมื่อเปลี่ยนสำเร็จให้กดปุ่มนับ`;
+ resetTrainer();
+}
+function startTrainer(){
+ if(trainerRunning)return;
+ if(trainerInterval)clearInterval(trainerInterval);
+ const duration=Number(document.getElementById("trainerDuration").value);
+ trainerRemaining=duration;trainerCount=0;trainerDirection=0;trainerRunning=true;
+ document.getElementById("trainerDuration").disabled=true;
+ document.getElementById("trainerPair").disabled=true;
+ document.getElementById("trainerStart").disabled=true;
+ document.getElementById("trainerTap").disabled=false;
+ const pair=selectedTrainerPair();
+ document.getElementById("trainerMessage").textContent=`เริ่มได้เลย! สลับ ${pair[0]} และ ${pair[1]} แล้วกดปุ่มนับทุกครั้งที่เปลี่ยนสำเร็จ`;
+ document.getElementById("trainerResult").textContent="กำลังฝึกอยู่…";
+ updateTrainerDisplay();
+ trainerInterval=setInterval(()=>{
+  trainerRemaining=Math.max(0,trainerRemaining-1);updateTrainerDisplay();
+  if(trainerRemaining===0)finishTrainer();
+ },1000);
+}
+function countChange(){
+ if(!trainerRunning)return;
+ trainerCount++;trainerDirection=1-trainerDirection;updateTrainerDisplay();
+}
+function finishTrainer(){
+ if(trainerInterval)clearInterval(trainerInterval);
+ trainerInterval=null;trainerRunning=false;
+ document.getElementById("trainerTap").disabled=true;
+ document.getElementById("trainerStart").disabled=false;
+ document.getElementById("trainerDuration").disabled=false;
+ document.getElementById("trainerPair").disabled=false;
+ const key=trainerPairKey();
+ state.bestTrainer=state.bestTrainer||{};
+ const oldBest=state.bestTrainer[key]||0;
+ if(trainerCount>oldBest)state.bestTrainer[key]=trainerCount;
+ persist();
+ document.getElementById("trainerMessage").textContent="หมดเวลาแล้ว! พักมือสักครู่ แล้วค่อยฝึกอีกรอบ";
+ document.getElementById("trainerResult").textContent=`คุณเปลี่ยนคอร์ด ${key.replace("-"," ↔ ")} ได้ ${trainerCount} ครั้งในรอบนี้`;
+ updateTrainerDisplay();
+}
+function resetTrainer(){
+ if(trainerInterval)clearInterval(trainerInterval);
+ trainerInterval=null;trainerRunning=false;trainerCount=0;trainerDirection=0;
+ trainerRemaining=Number(document.getElementById("trainerDuration").value);
+ document.getElementById("trainerDuration").disabled=false;
+ document.getElementById("trainerPair").disabled=false;
+ document.getElementById("trainerStart").disabled=false;
+ document.getElementById("trainerTap").disabled=true;
+ document.getElementById("trainerMessage").textContent="ตั้งเวลาแล้วกดเริ่มได้เลย";
+ document.getElementById("trainerResult").textContent="ยังไม่มีผลการฝึกในรอบนี้";
+ updateTrainerDisplay();
+}
+document.getElementById("trainerDuration").addEventListener("change",resetTrainer);
+document.getElementById("trainerPair").addEventListener("change",updateTrainerPair);
+
+
+const guitarStrings=[
+ {number:6,note:"E",octave:2,freq:82.4069},
+ {number:5,note:"A",octave:2,freq:110.0000},
+ {number:4,note:"D",octave:3,freq:146.8324},
+ {number:3,note:"G",octave:3,freq:195.9977},
+ {number:2,note:"B",octave:3,freq:246.9417},
+ {number:1,note:"E",octave:4,freq:329.6276}
+];
+let tunerAudio=null,tunerAnalyser=null,tunerStream=null,tunerFrame=null,tunerSelected=0;
+function selectTunerString(i){
+ tunerSelected=i;
+ document.querySelectorAll(".tuner-string").forEach((b,n)=>b.classList.toggle("active",n===i));
+ const s=guitarStrings[i];
+ document.getElementById("tunerStatus").textContent=`ตั้งสาย ${s.number} เป้าหมาย ${s.note}${s.octave} (${s.freq.toFixed(1)} Hz)`;
+}
+document.querySelectorAll(".tuner-string").forEach(b=>b.addEventListener("click",()=>selectTunerString(Number(b.dataset.string))));
+function detectPitch(buffer,sampleRate){
+ let rms=0;
+ for(let i=0;i<buffer.length;i++)rms+=buffer[i]*buffer[i];
+ rms=Math.sqrt(rms/buffer.length);
+ if(rms<0.012)return null;
+ const minLag=Math.floor(sampleRate/400),maxLag=Math.min(Math.floor(sampleRate/65),buffer.length-2);
+ let bestLag=-1,bestCorr=0;
+ for(let lag=minLag;lag<=maxLag;lag++){
+  let corr=0,n=buffer.length-lag;
+  for(let i=0;i<n;i++)corr+=buffer[i]*buffer[i+lag];
+  corr/=n;
+  if(corr>bestCorr){bestCorr=corr;bestLag=lag;}
+ }
+ if(bestLag<0||bestCorr<0.01)return null;
+ let refined=bestLag;
+ if(bestLag>minLag&&bestLag<maxLag){
+  const correlation=lag=>{
+   let sum=0,n=buffer.length-lag;
+   for(let i=0;i<n;i++)sum+=buffer[i]*buffer[i+lag];
+   return sum/n;
+  };
+  const a=correlation(bestLag-1),b=correlation(bestLag),c=correlation(bestLag+1);
+  const denom=a-2*b+c;
+  if(denom!==0)refined+=0.5*(a-c)/denom;
+ }
+ const freq=sampleRate/refined;
+ return freq>=65&&freq<=420?freq:null;
+}
+function tunerLoop(){
+ if(!tunerAnalyser)return;
+ const data=new Float32Array(tunerAnalyser.fftSize);
+ tunerAnalyser.getFloatTimeDomainData(data);
+ const freq=detectPitch(data,tunerAudio.sampleRate);
+ if(freq){
+  const midi=69+12*Math.log2(freq/440);
+  const nearest=Math.round(midi);
+  const noteNames=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
+  const note=noteNames[(nearest%12+12)%12]+(Math.floor(nearest/12)-1);
+  const target=guitarStrings[tunerSelected];
+  const cents=1200*Math.log2(freq/target.freq);
+  document.getElementById("tunerNote").textContent=note;
+  document.getElementById("tunerFrequency").textContent=`${freq.toFixed(1)} Hz · เป้าหมาย ${target.note}${target.octave}`;
+  const bounded=Math.max(-50,Math.min(50,cents));
+  document.getElementById("tunerNeedle").style.left=(50+bounded)+"%";
+  let status;
+  if(Math.abs(cents)<=5)status=`ตรงเสียงแล้ว! สาย ${target.number} ${target.note}${target.octave}`;
+  else if(cents<0)status=`ต่ำไป ${Math.abs(Math.round(cents))} cents · ค่อย ๆ ขันให้ตึงขึ้น`;
+  else status=`สูงไป ${Math.abs(Math.round(cents))} cents · ค่อย ๆ คลายให้เสียงต่ำลง`;
+  document.getElementById("tunerStatus").textContent=status;
+ }else{
+  document.getElementById("tunerStatus").textContent="กำลังรอฟังเสียงชัด ๆ… ดีดสายที่เลือกเพียงสายเดียว";
+ }
+ tunerFrame=requestAnimationFrame(tunerLoop);
+}
+async function startTuner(){
+ if(tunerStream)return;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  document.getElementById("tunerStatus").textContent="เบราว์เซอร์นี้ไม่รองรับการใช้ไมโครโฟน กรุณาเปิดผ่าน HTTPS หรือเบราว์เซอร์รุ่นใหม่";
+  return;
+ }
+ try{
+  tunerStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  tunerAudio=new AudioContextClass();
+  await tunerAudio.resume();
+  tunerAnalyser=tunerAudio.createAnalyser();
+  tunerAnalyser.fftSize=4096;
+  tunerAnalyser.smoothingTimeConstant=0;
+  const source=tunerAudio.createMediaStreamSource(tunerStream);
+  source.connect(tunerAnalyser);
+  document.getElementById("tunerStart").disabled=true;
+  document.getElementById("tunerStop").disabled=false;
+  document.getElementById("tunerStatus").textContent="เปิดไมโครโฟนแล้ว ดีดสายที่เลือกได้เลย";
+  tunerLoop();
+ }catch(err){
+  if(tunerStream){tunerStream.getTracks().forEach(t=>t.stop());tunerStream=null;}
+  let msg="ไม่สามารถเปิดไมโครโฟนได้";
+  if(err.name==="NotAllowedError"||err.name==="PermissionDeniedError")msg="ยังไม่ได้รับอนุญาตใช้ไมโครโฟน กรุณาอนุญาตในการตั้งค่าเบราว์เซอร์";
+  else if(err.name==="NotFoundError")msg="ไม่พบไมโครโฟนในอุปกรณ์นี้";
+  document.getElementById("tunerStatus").textContent=msg;
+ }
+}
+async function stopTuner(){
+ if(tunerFrame)cancelAnimationFrame(tunerFrame);
+ tunerFrame=null;tunerAnalyser=null;
+ if(tunerStream){tunerStream.getTracks().forEach(t=>t.stop());tunerStream=null;}
+ if(tunerAudio){await tunerAudio.close();tunerAudio=null;}
+ document.getElementById("tunerStart").disabled=false;
+ document.getElementById("tunerStop").disabled=true;
+ document.getElementById("tunerNote").textContent="—";
+ document.getElementById("tunerFrequency").textContent="หยุดใช้ไมโครโฟนแล้ว";
+ document.getElementById("tunerNeedle").style.left="50%";
+ document.getElementById("tunerStatus").textContent="กดเริ่มใช้ไมโครโฟนเมื่อต้องการตั้งสายต่อ";
+}
+
+renderLessons();renderStats();renderPractice();
+resetTrainer();
+</script>
+</body>
+</html>
